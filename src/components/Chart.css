@@ -1,0 +1,113 @@
+.chart-container {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s ease;
+}
+
+.chart-container:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.chart-container.dark {
+  background-color: var(--bg-secondary);
+  border-color: var(--border-color);
+}
+
+.chart-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 1rem 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.chart-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.chart-wrapper canvas {
+  max-height: 100% !important;
+}
+
+/* Chart.js responsive container */
+.chart-wrapper > div {
+  position: relative;
+  height: 100% !important;
+}
+
+/* Custom chart styling */
+.chart-container .chartjs-render-monitor {
+  animation: none !important;
+}
+
+/* Loading state */
+.chart-container.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+}
+
+.chart-container.loading::after {
+  content: 'Loading chart...';
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+.chart-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  gap: 1rem;
+}
+
+.chart-loading .loading-spinner {
+  width: 32px;
+  height: 32px;
+}
+
+.chart-loading p {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  margin: 0;
+}
+
+/* Error state */
+.chart-container.error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  color: var(--danger-color);
+  text-align: center;
+}
+
+.chart-container.error::after {
+  content: 'Failed to load chart data';
+  font-size: 0.875rem;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .chart-container {
+    padding: 1rem;
+  }
+  
+  .chart-title {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .chart-container {
+    padding: 0.75rem;
+  }
+}

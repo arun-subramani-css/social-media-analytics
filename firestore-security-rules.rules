@@ -1,0 +1,85 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Users collection - users can only access their own data
+    match /users/{userId} {
+      // Allow read and write only if the user is authenticated and accessing their own data
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+      
+      // Validate user document structure
+      allow create: if request.auth != null 
+        && request.auth.uid == userId
+        && validateUserDocument(request.resource.data);
+      
+      // Validate updates to user document
+      allow update: if request.auth != null 
+        && request.auth.uid == userId
+        && validateUserDocumentUpdate(request.resource.data, resource.data);
+    }
+    
+    // Helper functions for validation
+    function validateUserDocument(data) {
+      return data.keys().hasAll(['uid', 'email', 'createdAt', 'lastUpdated', 'apiKeys', 'platformStatuses', 'profile'])
+        && data.uid is string
+        && data.email is string
+        && data.createdAt is string
+        && data.lastUpdated is string
+        && validateApiKeys(data.apiKeys)
+        && validatePlatformStatuses(data.platformStatuses)
+        && validateProfile(data.profile);
+    }
+    
+    function validateUserDocumentUpdate(newData, oldData) {
+      return newData.uid == oldData.uid
+        && newData.email == oldData.email
+        && newData.createdAt == oldData.createdAt
+        && newData.lastUpdated is string
+        && validateApiKeys(newData.apiKeys)
+        && validatePlatformStatuses(newData.platformStatuses)
+        && validateProfile(newData.profile);
+    }
+    
+    function validateApiKeys(apiKeys) {
+      return apiKeys is map
+        && apiKeys.keys().hasAll(['instagram', 'youtube', 'linkedin'])
+        && apiKeys.instagram is string
+        && apiKeys.youtube is string
+        && apiKeys.linkedin is string;
+    }
+    
+    function validatePlatformStatuses(platformStatuses) {
+      return platformStatuses is map
+        && platformStatuses.keys().hasAll(['instagram', 'youtube', 'linkedin'])
+        && platformStatuses.instagram is bool
+        && platformStatuses.youtube is bool
+        && platformStatuses.linkedin is bool;
+    }
+    
+    function validateProfile(profile) {
+      return profile is map
+        && profile.keys().hasAll(['displayName', 'email', 'bio', 'website', 'location'])
+        && profile.displayName is string
+        && profile.email is string
+        && profile.bio is string
+        && profile.website is string
+        && profile.location is string;
+    }
+    
+    // Analytics collection - read-only for users, write for admin
+    match /analytics/{document=**} {
+      allow read: if request.auth != null;
+      allow write: if false; // Only admin can write analytics data
+    }
+    
+    // System settings - admin only
+    match /system/{document=**} {
+      allow read, write: if request.auth != null && request.auth.token.admin == true;
+    }
+    
+    // Deny all other access
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

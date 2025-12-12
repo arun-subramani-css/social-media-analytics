@@ -1,0 +1,61 @@
+{
+  "name": "social-media-analytics-dashboard",
+  "version": "1.0.0",
+  "homepage": ".",
+  "description": "A modern React-based social media analytics dashboard",
+  "main": "index.js",
+  "scripts": {
+    "start": "react-scripts start",
+    "build": "react-scripts build",
+    "test": "react-scripts test",
+    "eject": "react-scripts eject",
+    "setup": "node setup.js",
+    "backend": "node backend-example.js",
+    "backend-firebase": "node backend-firebase.js",
+    "backend-api-keys": "node backend-api-keys.js",
+    "backend-platform-status": "node backend-platform-status.js"
+  },
+  "dependencies": {
+    "@firebase/analytics": "^0.10.19",
+    "@firebase/app": "^0.14.6",
+    "axios": "^1.3.4",
+    "chart.js": "^4.2.1",
+    "date-fns": "^2.29.3",
+    "firebase": "^9.23.0",
+    "react": "^18.2.0",
+    "react-chartjs-2": "^5.2.0",
+    "react-datepicker": "^4.10.0",
+    "react-dom": "^18.2.0",
+    "react-hot-toast": "^2.4.0",
+    "react-icons": "^4.7.1",
+    "react-router-dom": "^6.8.1",
+    "react-scripts": "5.0.1",
+  "firebase": "^9.22.0",
+  "react": "^18.2.0",
+  "react-dom": "^18.2.0",
+  "react-scripts": "5.0.1"
+
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^5.16.5",
+    "@testing-library/react": "^13.4.0",
+    "@testing-library/user-event": "^14.4.3",
+    "cors": "^2.8.5",
+    "cypress": "^12.5.1",
+    "express": "^4.18.2",
+    "firebase-admin": "^11.11.1",
+    "jest": "^27.5.1"
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  }
+}

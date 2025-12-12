@@ -1,0 +1,259 @@
+.calendar-container {
+  position: relative;
+  display: inline-block;
+}
+
+.calendar-trigger {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 0.875rem;
+  font-weight: 500;
+  min-width: 200px;
+}
+
+.calendar-trigger:hover {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.1);
+}
+
+.calendar-trigger:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.1);
+}
+
+.calendar-icon {
+  font-size: 1rem;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.calendar-text {
+  flex: 1;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.calendar-arrow {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.calendar-arrow.open {
+  transform: rotate(90deg);
+}
+
+.calendar-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xl);
+  z-index: 1000;
+  margin-top: 0.5rem;
+  padding: 1rem;
+  min-width: 400px;
+}
+
+.calendar-quick-ranges {
+  margin-bottom: 1rem;
+}
+
+.calendar-quick-ranges h4 {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 0.75rem 0;
+}
+
+.quick-range-btn {
+  display: block;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  transition: all 0.2s ease;
+  font-size: 0.875rem;
+  text-align: left;
+  margin-bottom: 0.25rem;
+}
+
+.quick-range-btn:hover {
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+.quick-range-btn:last-child {
+  margin-bottom: 0;
+}
+
+.calendar-picker {
+  border-top: 1px solid var(--border-color);
+  padding-top: 1rem;
+}
+
+/* React DatePicker custom styles */
+.calendar-picker .react-datepicker {
+  border: none;
+  box-shadow: none;
+  font-family: var(--font-sans);
+}
+
+.calendar-picker .react-datepicker__header {
+  background-color: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-color);
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+
+.calendar-picker .react-datepicker__current-month {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.calendar-picker .react-datepicker__day-name {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.calendar-picker .react-datepicker__day {
+  color: var(--text-primary);
+  border-radius: var(--radius-sm);
+  transition: all 0.2s ease;
+}
+
+.calendar-picker .react-datepicker__day:hover {
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+.calendar-picker .react-datepicker__day--selected {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+.calendar-picker .react-datepicker__day--in-range {
+  background-color: rgba(6, 182, 212, 0.1);
+  color: var(--primary-color);
+}
+
+.calendar-picker .react-datepicker__day--in-selecting-range {
+  background-color: rgba(6, 182, 212, 0.2);
+  color: var(--primary-color);
+}
+
+.calendar-picker .react-datepicker__day--range-start,
+.calendar-picker .react-datepicker__day--range-end {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+.calendar-picker .react-datepicker__navigation {
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  transition: all 0.2s ease;
+}
+
+.calendar-picker .react-datepicker__navigation:hover {
+  color: var(--text-primary);
+  background-color: var(--bg-tertiary);
+  border-radius: var(--radius-sm);
+}
+
+.calendar-picker .react-datepicker__month-container {
+  background-color: var(--bg-primary);
+}
+
+.calendar-picker .react-datepicker__month {
+  background-color: var(--bg-primary);
+}
+
+/* Dark mode styles */
+.dark .calendar-trigger {
+  background-color: var(--bg-secondary);
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+.dark .calendar-dropdown {
+  background-color: var(--bg-secondary);
+  border-color: var(--border-color);
+}
+
+.dark .calendar-picker .react-datepicker__header {
+  background-color: var(--bg-tertiary);
+  border-bottom-color: var(--border-color);
+}
+
+.dark .calendar-picker .react-datepicker__current-month {
+  color: var(--text-primary);
+}
+
+.dark .calendar-picker .react-datepicker__day-name {
+  color: var(--text-muted);
+}
+
+.dark .calendar-picker .react-datepicker__day {
+  color: var(--text-primary);
+}
+
+.dark .calendar-picker .react-datepicker__day:hover {
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+.dark .calendar-picker .react-datepicker__month-container {
+  background-color: var(--bg-secondary);
+}
+
+.dark .calendar-picker .react-datepicker__month {
+  background-color: var(--bg-secondary);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .calendar-dropdown {
+    min-width: 300px;
+    left: -50px;
+    right: -50px;
+  }
+  
+  .calendar-picker .react-datepicker {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .calendar-trigger {
+    min-width: 150px;
+    padding: 0.5rem 0.75rem;
+  }
+  
+  .calendar-text {
+    font-size: 0.75rem;
+  }
+  
+  .calendar-dropdown {
+    min-width: 280px;
+    left: -100px;
+    right: -100px;
+  }
+}

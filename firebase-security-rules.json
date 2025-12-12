@@ -1,0 +1,66 @@
+{
+  "rules": {
+    "users": {
+      "$uid": {
+        // Users can only read and write their own data
+        ".read": "auth != null && auth.uid == $uid",
+        ".write": "auth != null && auth.uid == $uid",
+        
+        // User profile data
+        "profile": {
+          ".validate": "newData.hasChildren(['displayName', 'email']) && newData.child('email').isString() && newData.child('displayName').isString()"
+        },
+        
+        // User settings
+        "settings": {
+          // API Keys - sensitive data, only allow write by owner
+          "apiKeys": {
+            ".read": "auth != null && auth.uid == $uid",
+            ".write": "auth != null && auth.uid == $uid",
+            ".validate": "newData.hasChildren(['instagram', 'youtube', 'linkedin'])"
+          },
+          
+          // Platform status - boolean values only
+          "platformStatus": {
+            ".read": "auth != null && auth.uid == $uid",
+            ".write": "auth != null && auth.uid == $uid",
+            ".validate": "newData.hasChildren(['instagram', 'youtube', 'linkedin']) && newData.child('instagram').isBoolean() && newData.child('youtube').isBoolean() && newData.child('linkedin').isBoolean()"
+          },
+          
+          // Last synced timestamps
+          "lastSynced": {
+            ".read": "auth != null && auth.uid == $uid",
+            ".write": "auth != null && auth.uid == $uid"
+          }
+        },
+        
+        // Platform connections
+        "connections": {
+          "$platform": {
+            ".read": "auth != null && auth.uid == $uid",
+            ".write": "auth != null && auth.uid == $uid",
+            ".validate": "newData.hasChildren(['connectedAt', 'status']) && newData.child('status').isString()"
+          }
+        },
+        
+        // Analytics data (read-only for users, write by backend)
+        "analytics": {
+          ".read": "auth != null && auth.uid == $uid",
+          ".write": false
+        }
+      }
+    },
+    
+    // Global analytics data (admin only)
+    "analytics": {
+      ".read": "auth != null",
+      ".write": false
+    },
+    
+    // System settings (admin only)
+    "system": {
+      ".read": "auth != null && auth.token.admin == true",
+      ".write": "auth != null && auth.token.admin == true"
+    }
+  }
+}
